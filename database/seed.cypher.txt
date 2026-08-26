@@ -1,0 +1,250 @@
+// ==========================================
+// CAREERGRAPH SEED DATA
+// ==========================================
+
+// ---------- PEOPLE ----------
+
+MERGE (p1:Person {id: 'P001'})
+SET p1.name = 'Arjun Kumar',
+    p1.role = 'Backend Developer',
+    p1.experience = 3;
+
+MERGE (p2:Person {id: 'P002'})
+SET p2.name = 'Priya Sharma',
+    p2.role = 'Frontend Developer',
+    p2.experience = 2;
+
+MERGE (p3:Person {id: 'P003'})
+SET p3.name = 'Rahul Reddy',
+    p3.role = 'Full Stack Developer',
+    p3.experience = 4;
+
+MERGE (p4:Person {id: 'P004'})
+SET p4.name = 'Sneha Patel',
+    p4.role = 'Data Engineer',
+    p4.experience = 3;
+
+
+// ---------- SKILLS ----------
+
+MERGE (s1:Skill {id: 'S001'})
+SET s1.name = 'Java';
+
+MERGE (s2:Skill {id: 'S002'})
+SET s2.name = 'Spring Boot';
+
+MERGE (s3:Skill {id: 'S003'})
+SET s3.name = 'React';
+
+MERGE (s4:Skill {id: 'S004'})
+SET s4.name = 'Python';
+
+MERGE (s5:Skill {id: 'S005'})
+SET s5.name = 'SQL';
+
+MERGE (s6:Skill {id: 'S006'})
+SET s6.name = 'Docker';
+
+MERGE (s7:Skill {id: 'S007'})
+SET s7.name = 'AWS';
+
+
+// ---------- TECHNOLOGIES ----------
+
+MERGE (t1:Technology {id: 'T001'})
+SET t1.name = 'Spring Boot';
+
+MERGE (t2:Technology {id: 'T002'})
+SET t2.name = 'React';
+
+MERGE (t3:Technology {id: 'T003'})
+SET t3.name = 'PostgreSQL';
+
+MERGE (t4:Technology {id: 'T004'})
+SET t4.name = 'Docker';
+
+MERGE (t5:Technology {id: 'T005'})
+SET t5.name = 'AWS';
+
+
+// ---------- COMPANIES ----------
+
+MERGE (c1:Company {id: 'C001'})
+SET c1.name = 'TechNova';
+
+MERGE (c2:Company {id: 'C002'})
+SET c2.name = 'CloudWorks';
+
+MERGE (c3:Company {id: 'C003'})
+SET c3.name = 'DataSphere';
+
+
+// ---------- PROJECTS ----------
+
+MERGE (pr1:Project {id: 'PR001'})
+SET pr1.name = 'E-Commerce Platform',
+    pr1.description = 'Scalable online shopping platform';
+
+MERGE (pr2:Project {id: 'PR002'})
+SET pr2.name = 'AI Recommendation Engine',
+    pr2.description = 'Personalized recommendation system';
+
+MERGE (pr3:Project {id: 'PR003'})
+SET pr3.name = 'Cloud Analytics Platform',
+    pr3.description = 'Real-time analytics platform';
+
+
+// ---------- JOBS ----------
+
+MERGE (j1:Job {id: 'J001'})
+SET j1.title = 'Java Backend Developer',
+    j1.location = 'Hyderabad',
+    j1.experienceRequired = 2;
+
+MERGE (j2:Job {id: 'J002'})
+SET j2.title = 'Full Stack Developer',
+    j2.location = 'Bangalore',
+    j2.experienceRequired = 2;
+
+MERGE (j3:Job {id: 'J003'})
+SET j3.title = 'Data Engineer',
+    j3.location = 'Hyderabad',
+    j3.experienceRequired = 2;
+
+
+// ==========================================
+// PERSON → SKILL
+// ==========================================
+
+MATCH (p:Person {id: 'P001'}), (s:Skill {id: 'S001'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P001'}), (s:Skill {id: 'S002'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P001'}), (s:Skill {id: 'S006'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P002'}), (s:Skill {id: 'S003'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P002'}), (s:Skill {id: 'S005'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P003'}), (s:Skill {id: 'S001'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P003'}), (s:Skill {id: 'S002'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P003'}), (s:Skill {id: 'S003'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P003'}), (s:Skill {id: 'S007'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P004'}), (s:Skill {id: 'S004'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+MATCH (p:Person {id: 'P004'}), (s:Skill {id: 'S005'})
+MERGE (p)-[:HAS_SKILL]->(s);
+
+
+// ==========================================
+// PERSON → COMPANY
+// ==========================================
+
+MATCH (p:Person {id: 'P001'}), (c:Company {id: 'C001'})
+MERGE (p)-[:WORKED_AT]->(c);
+
+MATCH (p:Person {id: 'P002'}), (c:Company {id: 'C001'})
+MERGE (p)-[:WORKED_AT]->(c);
+
+MATCH (p:Person {id: 'P003'}), (c:Company {id: 'C002'})
+MERGE (p)-[:WORKED_AT]->(c);
+
+MATCH (p:Person {id: 'P004'}), (c:Company {id: 'C003'})
+MERGE (p)-[:WORKED_AT]->(c);
+
+
+// ==========================================
+// PERSON → PROJECT
+// ==========================================
+
+MATCH (p:Person {id: 'P001'}), (pr:Project {id: 'PR001'})
+MERGE (p)-[:WORKED_ON]->(pr);
+
+MATCH (p:Person {id: 'P003'}), (pr:Project {id: 'PR001'})
+MERGE (p)-[:WORKED_ON]->(pr);
+
+MATCH (p:Person {id: 'P003'}), (pr:Project {id: 'PR002'})
+MERGE (p)-[:WORKED_ON]->(pr);
+
+MATCH (p:Person {id: 'P004'}), (pr:Project {id: 'PR003'})
+MERGE (p)-[:WORKED_ON]->(pr);
+
+
+// ==========================================
+// PROJECT → TECHNOLOGY
+// ==========================================
+
+MATCH (pr:Project {id: 'PR001'}), (t:Technology {id: 'T001'})
+MERGE (pr)-[:USES]->(t);
+
+MATCH (pr:Project {id: 'PR001'}), (t:Technology {id: 'T002'})
+MERGE (pr)-[:USES]->(t);
+
+MATCH (pr:Project {id: 'PR001'}), (t:Technology {id: 'T004'})
+MERGE (pr)-[:USES]->(t);
+
+MATCH (pr:Project {id: 'PR002'}), (t:Technology {id: 'T004'})
+MERGE (pr)-[:USES]->(t);
+
+MATCH (pr:Project {id: 'PR002'}), (t:Technology {id: 'T005'})
+MERGE (pr)-[:USES]->(t);
+
+MATCH (pr:Project {id: 'PR003'}), (t:Technology {id: 'T003'})
+MERGE (pr)-[:USES]->(t);
+
+MATCH (pr:Project {id: 'PR003'}), (t:Technology {id: 'T005'})
+MERGE (pr)-[:USES]->(t);
+
+
+// ==========================================
+// JOB → SKILL
+// ==========================================
+
+MATCH (j:Job {id: 'J001'}), (s:Skill {id: 'S001'})
+MERGE (j)-[:REQUIRES]->(s);
+
+MATCH (j:Job {id: 'J001'}), (s:Skill {id: 'S002'})
+MERGE (j)-[:REQUIRES]->(s);
+
+MATCH (j:Job {id: 'J001'}), (s:Skill {id: 'S006'})
+MERGE (j)-[:REQUIRES]->(s);
+
+MATCH (j:Job {id: 'J002'}), (s:Skill {id: 'S001'})
+MERGE (j)-[:REQUIRES]->(s);
+
+MATCH (j:Job {id: 'J002'}), (s:Skill {id: 'S003'})
+MERGE (j)-[:REQUIRES]->(s);
+
+MATCH (j:Job {id: 'J003'}), (s:Skill {id: 'S004'})
+MERGE (j)-[:REQUIRES]->(s);
+
+MATCH (j:Job {id: 'J003'}), (s:Skill {id: 'S005'})
+MERGE (j)-[:REQUIRES]->(s);
+
+
+// ==========================================
+// JOB → COMPANY
+// ==========================================
+
+MATCH (j:Job {id: 'J001'}), (c:Company {id: 'C001'})
+MERGE (j)-[:AT_COMPANY]->(c);
+
+MATCH (j:Job {id: 'J002'}), (c:Company {id: 'C002'})
+MERGE (j)-[:AT_COMPANY]->(c);
+
+MATCH (j:Job {id: 'J003'}), (c:Company {id: 'C003'})
+MERGE (j)-[:AT_COMPANY]->(c);
